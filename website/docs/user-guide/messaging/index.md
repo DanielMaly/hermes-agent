@@ -430,6 +430,7 @@ or session search) and then ended a complete turn on a bare marker, that reply i
 final answer, in opted-in platforms and rooms too.
 Crash recovery honors a suppression decision only after it was saved for that exact final reply;
 a crash before that point keeps the human-turn safeguard.
+A related mechanism, `channel_model_bindings`, binds a model/provider to a channel without a system prompt — see the per-platform docs (Discord, Slack, Telegram, Mattermost, WhatsApp). Both are overridden by a session-scoped `/model` switch.
 
 ## Security
 
