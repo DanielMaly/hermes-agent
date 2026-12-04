@@ -57,6 +57,7 @@ from gateway.platforms.base import (
     SendResult, SUPPORTED_DOCUMENT_TYPES, SUPPORTED_VIDEO_TYPES, _TEXT_INJECT_EXTENSIONS,
     is_host_excluded_by_no_proxy, resolve_proxy_url, safe_proxy_url_for_log, ssrf_redirect_guard, describe_proxy_error,
     cache_document_from_bytes_async, cache_video_from_bytes_async,
+    resolve_channel_model_binding,
 )
 from gateway.platforms.event import MessageEvent, MessageType, ProcessingOutcome
 
@@ -4834,6 +4835,7 @@ class SlackAdapter(SlackSocketLifecycleMixin, SlackVaultCodeMixin, BasePlatformA
             media_text_inlined=media_text_inlined,
             reply_to_message_id=thread_ts if thread_ts != ts else None,
             channel_prompt=self._channel_prompt_with_identity(channel_id, team_id),
+            channel_model_binding=resolve_channel_model_binding(self.config.extra, channel_id, None),
             channel_context=channel_context,
             reply_expected=reply_expected,
             # thread_ts is the thread root, not an explicit reply (root is in channel_context).
@@ -6218,6 +6220,7 @@ class SlackAdapter(SlackSocketLifecycleMixin, SlackVaultCodeMixin, BasePlatformA
             message_type=(MessageType.COMMAND if text.startswith("/") else MessageType.TEXT),
             source=source, raw_message=command,
             channel_prompt=self._channel_prompt_with_identity(channel_id, team_id),
+            channel_model_binding=resolve_channel_model_binding(self.config.extra, channel_id, None),
             # Bound skills load only when a session starts; "/hermes <question>" can start one.
             auto_skill=resolve_channel_skills(self.config.extra, channel_id, None))
         # A slash turn is a human turn: it re-pins the channel prompt and session context, so it
