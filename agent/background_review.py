@@ -556,6 +556,15 @@ _SKILL_EVIDENCE_BLOCK = (
     "  • Never write a password, token, key or login header into a skill or script: take it from an environment "
     "variable or an argument.\n"
     "  • SKILL.md holds what every run needs; put rarely needed depth in `references/<topic>.md`.\n\n"
+    "Consolidation discipline (important): when updating a skill, "
+    "consolidate into STRUCTURE, not into ABSTRACTION. Preserve distinct "
+    "scenarios as separate entries in references/ rather than collapsing "
+    "them into a single over-generalized rule in SKILL.md. Each reference "
+    "entry should retain its own applicability conditions — the specific "
+    "context, preconditions, and constraints under which that scenario "
+    "applies. A SKILL.md with an index pointing to five well-scoped "
+    "reference entries is more useful than one SKILL.md paragraph that "
+    "averages over those five cases.\n\n"
 )
 
 _SKILL_WRITE_RULES = (
